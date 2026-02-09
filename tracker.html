@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Readify — Progress Tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page page-tracker">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Readify</a>
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
+      </button>
+      <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explorer.html">Book Explorer</a></li>
+          <li><a href="tracker.html" aria-current="page">Progress</a></li>
+          <li><a href="recommender.html">Recommender</a></li>
+          <li><a href="flow.html">Reading Flow</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card track-card">
+      <h2>📊 Reading Progress Tracker</h2>
+      <p class="muted">Track your reading journey and set goals.</p>
+
+      <form id="trackerForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="bookTitle">Book Title</label>
+          <input id="bookTitle" type="text" placeholder="e.g., The Great Gatsby">
+        </div>
+
+        <div class="form-group">
+          <label for="totalPages">Total Pages</label>
+          <input type="number" id="totalPages" required min="1" placeholder="e.g., 350">
+        </div>
+
+        <div class="form-group">
+          <label for="pagesRead">Pages Read</label>
+          <input type="number" id="pagesRead" required min="0" placeholder="e.g., 120">
+        </div>
+
+        <div class="form-group">
+          <label for="speed">Reading Speed (pages/day)</label>
+          <input type="number" id="speed" required min="1" placeholder="e.g., 30">
+        </div>
+
+        <div class="form-actions" style="grid-column:1/-1">
+          <button type="submit" class="btn btn-primary">📈 Calculate Progress</button>
+          <button type="button" id="saveProgress" class="btn btn-ghost">💾 Save Progress</button>
+        </div>
+      </form>
+
+      <div id="results" class="card hidden results">
+        <p>Completed: <strong id="percent"></strong>%</p>
+        <p>Estimated days to finish: <strong id="daysLeft"></strong></p>
+        <div class="progress">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <h3>Saved Progress</h3>
+      <ul id="savedList" class="saved-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

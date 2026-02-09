@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Readify — Recommender</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page page-recommender">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Readify</a>
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
+      </button>
+      <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explorer.html">Book Explorer</a></li>
+          <li><a href="tracker.html">Progress</a></li>
+          <li><a href="recommender.html" aria-current="page">Recommender</a></li>
+          <li><a href="flow.html">Reading Flow</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>✨ Random Book Recommender</h2>
+      <p class="muted">Discover your next favorite read based on your preferences.</p>
+
+      <form class="form-row-inline" onsubmit="return false;">
+        <label>
+          Genre
+          <select id="recGenre"><option value="">Any Genre</option></select>
+        </label>
+
+        <label>
+          Length
+          <select id="recLength">
+            <option value="">Any Length</option>
+            <option value="short">Short (under 200 pages)</option>
+            <option value="medium">Medium (200-400 pages)</option>
+            <option value="long">Long (400+ pages)</option>
+          </select>
+        </label>
+
+        <div class="btn-group">
+          <button id="pickBtn" class="btn btn-primary">🎲 Pick a Book</button>
+          <button id="pickAgain" class="btn btn-ghost">🔄 Pick Again</button>
+        </div>
+      </form>
+
+      <div id="recResult" class="card hidden rec-result">
+        <h3 id="recTitle">empty</h3>
+        <p id="recAuthor" class="muted"></p>
+        <button id="saveRec" class="btn">Save to reading list</button>
+      </div>
+
+      <h3>Your Reading List</h3>
+      <ul id="readingList" class="saved-list"></ul>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

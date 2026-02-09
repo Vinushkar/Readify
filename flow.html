@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Readify — Reading Flow</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page page-flow">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Readify</a>
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
+      </button>
+      <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explorer.html">Book Explorer</a></li>
+          <li><a href="tracker.html">Progress</a></li>
+          <li><a href="recommender.html">Recommender</a></li>
+          <li><a href="flow.html" aria-current="page">Reading Flow</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>🎧 Reading Flow</h2>
+      <p class="muted">Create the perfect reading atmosphere with ambient sounds.</p>
+
+      <div class="flow-controls">
+        <div class="sound-selector">
+          <label for="soundSelect" class="label">Choose Ambience</label>
+          <select id="soundSelect" class="sound-select">
+            <option value="rain">🌧️ Rain</option>
+            <option value="forest">🌲 Forest</option>
+            <option value="fireplace">🔥 Fireplace</option>
+            <option value="ocean">🌊 Ocean Waves</option>
+            <option value="cafe">☕ Café</option>
+          </select>
+        </div>
+        <button id="toggleSound" class="btn btn-primary btn-large">🔊 Play Cozy Sounds</button>
+        <p class="muted small">Generated ambient sounds to enhance your reading experience.</p>
+      </div>
+
+      <div class="audio-files-section">
+        <h3>🎵 Or Use Your Own Music</h3>
+        <p class="muted small">Upload your own audio files to play while reading.</p>
+        <input type="file" id="audioUpload" accept="audio/*" class="file-input">
+        <audio id="customAudio" controls class="custom-audio hidden"></audio>
+      </div>
+
+      <h3>📚 Mark Book as Completed</h3>
+      <div class="form-inline">
+        <input id="completeTitle" type="text" placeholder="Enter book title...">
+        <button id="markComplete" class="btn btn-primary">✓ Mark Complete</button>
+      </div>
+
+      <h3>🏆 Completed Books</h3>
+      <ul id="completedList" class="saved-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
