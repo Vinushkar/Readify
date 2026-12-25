@@ -1343,7 +1343,7 @@ p {
   padding: 14px 16px;
 }
 
-.stat-tile span {
+.stat-tile > span {
   display: block;
   font-size: 0.8rem;
   color: var(--muted);
