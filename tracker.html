@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6b4c3a">
   <title>Readify — Progress Tracker</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page page-tracker">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">Readify</a>
-      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
       </button>
       <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
@@ -29,7 +34,7 @@
 
   <main class="container">
     <section class="card track-card">
-      <h2>📊 Reading Progress Tracker</h2>
+      <h1>📊 Reading Progress Tracker</h1>
       <p class="muted">Track your reading journey and set goals.</p>
 
       <form id="trackerForm" class="form-grid" novalidate>
@@ -59,6 +64,8 @@
         </div>
       </form>
 
+      <p id="trackerMsg" class="muted small" aria-live="polite"></p>
+
       <div id="results" class="card hidden results">
         <p>Completed: <strong id="percent"></strong>%</p>
         <p>Estimated days to finish: <strong id="daysLeft"></strong></p>
@@ -71,6 +78,15 @@
       <ul id="savedList" class="saved-list"></ul>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© Readify • Built for COMP40053</div>
+      <nav aria-label="Footer">
+        <a href="feedback.html">Feedback</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>

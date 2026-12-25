@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6b4c3a">
   <title>Readify — Home</title>
-  <link rel="icon" href="Images/logo.jpg" type="image/jpeg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
@@ -15,13 +18,13 @@
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Readify home">Readify</a>
 
-      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
       </button>
 
       <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="explorer.html">Book Explorer</a></li>
           <li><a href="tracker.html">Progress</a></li>
           <li><a href="recommender.html">Recommender</a></li>
@@ -38,7 +41,7 @@
         <h1 class="hero-title">Make every day richer with a book</h1>
         <p class="lead">"A room without books is like a body without a soul." — Cicero</p>
 
-        <form id="newsletterForm" class="inline-form" aria-label="Subscribe to newsletter">
+        <form id="newsletterForm" class="inline-form" aria-label="Subscribe to newsletter" novalidate>
           <label class="visually-hidden" for="newsletterEmail">Email</label>
           <input id="newsletterEmail" type="email" placeholder="Enter your email for updates" required>
           <button id="subscribeBtn" class="btn btn-primary" type="submit">Subscribe</button>
@@ -46,7 +49,7 @@
         <p id="subMsg" class="muted small" aria-live="polite"></p>
       </div>
 
-      <div class="hero-right" aria-hidden="true">
+      <div class="hero-right">
         <div class="hero-visual">
           <img src="Images/logo.jpg" alt="Readify Logo">
           <div class="hero-stat card-sm">

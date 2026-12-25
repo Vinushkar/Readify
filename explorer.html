@@ -3,8 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6b4c3a">
   <title>Readify — Book Explorer</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page page-explorer">
@@ -12,7 +17,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">Readify</a>
-      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
       </button>
       <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
@@ -30,12 +35,12 @@
 
   <main class="container">
     <h1 class="visually-hidden">Book Explorer</h1>
-    
+
     <section class="controls card">
       <h2 class="visually-hidden">Search books</h2>
       <div class="form-row">
         <label for="search" class="label">Search Books</label>
-        <input id="search" placeholder="Search by title or author...">
+        <input id="search" type="search" placeholder="Search by title or author...">
       </div>
 
       <div class="form-row">
@@ -57,18 +62,27 @@
     <section id="booksGrid" class="books-grid" aria-label="Book results"></section>
   </main>
 
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© Readify • Built for COMP40053</div>
+      <nav aria-label="Footer">
+        <a href="feedback.html">Feedback</a>
+      </nav>
+    </div>
+  </footer>
+
   <!-- Modal -->
   <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content card">
-      <button id="closeModal" class="modal-close" aria-label="Close dialog">✕</button>
-      
+      <button id="closeModal" type="button" class="modal-close" aria-label="Close dialog">✕</button>
+
       <div class="modal-header">
         <div class="modal-cover">
-          <img id="modalCover" src="Images/logo.jpg" alt="">
-          <span class="modal-cover-placeholder">📖</span>
+          <img id="modalCover" alt="" style="display:none">
+          <span class="modal-cover-placeholder" aria-hidden="true">📖</span>
         </div>
         <div class="modal-info">
-          <h2 id="modalTitle">empty</h2>
+          <h2 id="modalTitle">Book Details</h2>
           <p id="modalSynopsis" class="muted"></p>
         </div>
       </div>

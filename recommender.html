@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6b4c3a">
   <title>Readify — Recommender</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page page-recommender">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">Readify</a>
-      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
       </button>
       <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
@@ -29,10 +34,10 @@
 
   <main class="container">
     <section class="card">
-      <h2>✨ Random Book Recommender</h2>
+      <h1>✨ Random Book Recommender</h1>
       <p class="muted">Discover your next favorite read based on your preferences.</p>
 
-      <form class="form-row-inline" onsubmit="return false;">
+      <form class="form-row-inline">
         <label>
           Genre
           <select id="recGenre"><option value="">Any Genre</option></select>
@@ -49,21 +54,30 @@
         </label>
 
         <div class="btn-group">
-          <button id="pickBtn" class="btn btn-primary">🎲 Pick a Book</button>
-          <button id="pickAgain" class="btn btn-ghost">🔄 Pick Again</button>
+          <button id="pickBtn" type="button" class="btn btn-primary">🎲 Pick a Book</button>
+          <button id="pickAgain" type="button" class="btn btn-ghost">🔄 Pick Again</button>
         </div>
       </form>
 
-      <div id="recResult" class="card hidden rec-result">
-        <h3 id="recTitle">empty</h3>
+      <div id="recResult" class="card hidden rec-result" aria-live="polite">
+        <h3 id="recTitle"></h3>
         <p id="recAuthor" class="muted"></p>
-        <button id="saveRec" class="btn">Save to reading list</button>
+        <button id="saveRec" type="button" class="btn">Save to reading list</button>
       </div>
 
       <h3>Your Reading List</h3>
       <ul id="readingList" class="saved-list"></ul>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© Readify • Built for COMP40053</div>
+      <nav aria-label="Footer">
+        <a href="feedback.html">Feedback</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="data.js"></script>
   <script src="script.js"></script>

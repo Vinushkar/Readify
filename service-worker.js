@@ -1,19 +1,50 @@
-const CACHE = 'readify-v3';
+const CACHE = 'readify-v4';
 const ASSETS = [
-  '/', 'index.html','explorer.html','tracker.html','recommender.html','flow.html','feedback.html',
-  'styles.css','script.js','data.js','manifest.json','favicon.svg',
-  'audio/rain.mp3', 'audio/forest.mp3', 'audio/fireplace.mp3', 'audio/ocean.mp3', 'audio/cafe.mp3'
+  './',
+  './index.html',
+  './explorer.html',
+  './tracker.html',
+  './recommender.html',
+  './flow.html',
+  './feedback.html',
+  './styles.css',
+  './script.js',
+  './data.js',
+  './manifest.json',
+  './favicon.svg',
+  './Images/logo.jpg'
 ];
 
-self.addEventListener('install', e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE).then(cache => cache.addAll(ASSETS))
+  );
   self.skipWaiting();
 });
 
-self.addEventListener('activate', e=>{
-  e.waitUntil(clients.claim());
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))
+    ).then(() => self.clients.claim())
+  );
 });
 
-self.addEventListener('fetch', e=>{
-  e.respondWith(caches.match(e.request).then(r=> r || fetch(e.request)));
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      if (cached) return cached;
+      return fetch(event.request).then(response => {
+        if (response && response.ok && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+        }
+        return response;
+      });
+    })
+  );
 });

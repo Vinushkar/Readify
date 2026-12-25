@@ -1,11 +1,11 @@
 {
   "name": "Readify",
   "short_name": "Readify",
-  "start_url": "index.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "icons": [
     { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
-  "background_color": "#ffffff",
-  "theme_color": "#6c5ce7"
+  "background_color": "#faf7f2",
+  "theme_color": "#6b4c3a"
 }

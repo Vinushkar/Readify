@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6b4c3a">
   <title>Readify — Reading Flow</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page page-flow">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">Readify</a>
-      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
         <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
       </button>
       <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
@@ -29,7 +34,7 @@
 
   <main class="container">
     <section class="card">
-      <h2>🎧 Reading Flow</h2>
+      <h1>🎧 Reading Flow</h1>
       <p class="muted">Create the perfect reading atmosphere with ambient sounds.</p>
 
       <div class="flow-controls">
@@ -43,27 +48,38 @@
             <option value="cafe">☕ Café</option>
           </select>
         </div>
-        <button id="toggleSound" class="btn btn-primary btn-large">🔊 Play Cozy Sounds</button>
+        <button id="toggleSound" type="button" class="btn btn-primary btn-large">🔊 Play Cozy Sounds</button>
         <p class="muted small">Generated ambient sounds to enhance your reading experience.</p>
       </div>
 
       <div class="audio-files-section">
         <h3>🎵 Or Use Your Own Music</h3>
         <p class="muted small">Upload your own audio files to play while reading.</p>
+        <label class="visually-hidden" for="audioUpload">Upload audio file</label>
         <input type="file" id="audioUpload" accept="audio/*" class="file-input">
         <audio id="customAudio" controls class="custom-audio hidden"></audio>
       </div>
 
       <h3>📚 Mark Book as Completed</h3>
-      <div class="form-inline">
+      <form id="completeForm" class="form-inline" novalidate>
+        <label class="visually-hidden" for="completeTitle">Completed book title</label>
         <input id="completeTitle" type="text" placeholder="Enter book title...">
-        <button id="markComplete" class="btn btn-primary">✓ Mark Complete</button>
-      </div>
+        <button id="markComplete" type="submit" class="btn btn-primary">✓ Mark Complete</button>
+      </form>
 
       <h3>🏆 Completed Books</h3>
       <ul id="completedList" class="saved-list"></ul>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© Readify • Built for COMP40053</div>
+      <nav aria-label="Footer">
+        <a href="feedback.html">Feedback</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
