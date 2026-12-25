@@ -1,25 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#6b4c3a">
+  <meta name="description" content="Explore Readify's curated book catalog by title, author, genre, and rating, and write your own reviews.">
+  <meta name="theme-color" content="#6b442e">
   <title>Readify — Book Explorer</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
+  <script>(function(){try{var t=localStorage.getItem('readify_theme');if(t==='light'||t==='sepia'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page page-explorer">
-  <!-- header (same as index) -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">Readify</a>
-      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
-        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
-      </button>
+      <a class="brand" href="index.html" aria-label="Readify home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </span>
+        <span>Readify</span>
+      </a>
+
       <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
@@ -30,32 +34,59 @@
           <li><a href="feedback.html">Feedback</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Reading theme">
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-label="Paper light theme" title="Paper light theme" aria-pressed="true">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="sepia" aria-label="Warm sepia theme" title="Warm sepia theme" aria-pressed="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-label="Night dark theme" title="Night dark theme" aria-pressed="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+
+        <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+          <svg class="icon" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <h1 class="visually-hidden">Book Explorer</h1>
+    <div class="page-intro">
+      <h1>Book Explorer</h1>
+      <p class="muted">Browse our curated collection, filter by genre, save titles to your shelf, or share a review.</p>
+    </div>
 
-    <section class="controls card">
-      <h2 class="visually-hidden">Search books</h2>
-      <div class="form-row">
-        <label for="search" class="label">Search Books</label>
-        <input id="search" type="search" placeholder="Search by title or author...">
+    <section class="card explorer-toolbar" aria-label="Search and filter books">
+      <div class="toolbar-top">
+        <div class="form-row">
+          <label for="search" class="label">Search Books</label>
+          <div class="search-field">
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search" type="search" placeholder="Search by title or author...">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="sortBy" class="label">Sort By</label>
+          <select id="sortBy">
+            <option value="title">Title (A–Z)</option>
+            <option value="author">Author (A–Z)</option>
+            <option value="rating">Highest Rated</option>
+            <option value="pages">Shortest First</option>
+          </select>
+        </div>
       </div>
 
-      <div class="form-row">
-        <label for="genreFilter" class="label">Filter by Genre</label>
-        <select id="genreFilter" aria-label="Filter by genre">
-          <option value="">All genres</option>
-        </select>
-      </div>
+      <div id="genreChips" class="genre-chips" role="group" aria-label="Filter by genre"></div>
 
-      <div class="form-row">
-        <label for="sortBy" class="label">Sort By</label>
-        <select id="sortBy">
-          <option value="title">Title (A-Z)</option>
-          <option value="author">Author (A-Z)</option>
-        </select>
+      <div class="toolbar-meta">
+        <span id="resultsCount" class="muted" aria-live="polite">Showing 20 of 20 books</span>
+        <button id="clearFilters" type="button" class="btn btn-ghost btn-sm hidden">Clear filters</button>
       </div>
     </section>
 
@@ -65,42 +96,105 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>© Readify • Built for COMP40053</div>
-      <nav aria-label="Footer">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="explorer.html">Explorer</a>
+        <a href="flow.html">Reading Flow</a>
         <a href="feedback.html">Feedback</a>
       </nav>
     </div>
   </footer>
 
-  <!-- Modal -->
+  <!-- Book Details Modal -->
   <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-content card">
-      <button id="closeModal" type="button" class="modal-close" aria-label="Close dialog">✕</button>
+    <div class="modal-content">
+      <button id="closeModal" type="button" class="modal-close" aria-label="Close dialog">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
 
       <div class="modal-header">
         <div class="modal-cover">
           <img id="modalCover" alt="" style="display:none">
-          <span class="modal-cover-placeholder" aria-hidden="true">📖</span>
+          <span class="modal-cover-placeholder" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
         </div>
         <div class="modal-info">
           <h2 id="modalTitle">Book Details</h2>
+          <p id="modalAuthor" class="modal-author"></p>
+          <div id="modalPills" class="modal-pills"></div>
           <p id="modalSynopsis" class="muted"></p>
+          <div class="modal-actions">
+            <button id="modalSaveBtn" type="button" class="btn btn-primary btn-sm">Save to Reading List</button>
+            <a id="modalTrackLink" class="btn btn-ghost btn-sm" href="tracker.html">Track Progress</a>
+          </div>
         </div>
       </div>
 
       <div class="modal-meta">
-        <div><strong>Sequels / Prequels</strong>
-          <ul id="modalSeq"></ul>
+        <div>
+          <h3>Sequels &amp; Series</h3>
+          <ul id="modalSeq" class="sequel-list"></ul>
         </div>
 
-        <div><strong>Ratings</strong>
+        <div>
+          <h3>Reader Reviews</h3>
           <table id="modalRatings" class="ratings-table">
-            <thead><tr><th>User</th><th>Rating</th><th>Comment</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Reader</th>
+                <th>Rating</th>
+                <th>Comment</th>
+              </tr>
+            </thead>
             <tbody></tbody>
           </table>
         </div>
       </div>
+
+      <div class="review-form-box">
+        <h3>Write a Review</h3>
+        <form id="reviewForm" class="form-grid" novalidate>
+          <div class="form-group">
+            <label for="reviewUser">Your Name</label>
+            <input id="reviewUser" type="text" placeholder="e.g., Maya" required>
+          </div>
+
+          <div class="form-group">
+            <span class="label">Rating</span>
+            <div id="starPicker" class="star-picker" role="radiogroup" aria-label="Select star rating">
+              <button type="button" class="star-btn active" data-rating="1" aria-label="1 star" aria-checked="false" role="radio">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-btn active" data-rating="2" aria-label="2 stars" aria-checked="false" role="radio">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-btn active" data-rating="3" aria-label="3 stars" aria-checked="false" role="radio">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-btn active" data-rating="4" aria-label="4 stars" aria-checked="false" role="radio">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-btn active" data-rating="5" aria-label="5 stars" aria-checked="true" role="radio">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group form-span-full">
+            <label for="reviewComment">Review</label>
+            <input id="reviewComment" type="text" placeholder="Share a short thought about this book..." required>
+          </div>
+
+          <div class="form-actions form-span-full">
+            <button type="submit" class="btn btn-primary btn-sm">Post Review</button>
+            <span id="reviewMsg" class="small muted" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="data.js"></script>
   <script src="script.js"></script>

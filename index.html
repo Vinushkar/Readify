@@ -1,26 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#6b4c3a">
-  <title>Readify — Home</title>
+  <meta name="description" content="Readify is a cozy reading companion for discovering books, tracking reading progress, getting recommendations, and enjoying ambient soundscapes.">
+  <meta name="theme-color" content="#6b442e">
+  <title>Readify — Your Reading Companion</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
+  <script>(function(){try{var t=localStorage.getItem('readify_theme');if(t==='light'||t==='sepia'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page page-home">
-  <!-- Header (consistent across pages) -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Readify home">Readify</a>
-
-      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
-        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
-      </button>
+      <a class="brand" href="index.html" aria-label="Readify home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </span>
+        <span>Readify</span>
+      </a>
 
       <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
         <ul class="nav-list">
@@ -32,48 +34,123 @@
           <li><a href="feedback.html">Feedback</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Reading theme">
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-label="Paper light theme" title="Paper light theme" aria-pressed="true">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="sepia" aria-label="Warm sepia theme" title="Warm sepia theme" aria-pressed="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-label="Night dark theme" title="Night dark theme" aria-pressed="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+
+        <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+          <svg class="icon" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="card hero-modern">
+    <section class="hero-modern" aria-label="Welcome">
       <div class="hero-left">
-        <h1 class="hero-title">Make every day richer with a book</h1>
+        <p class="eyebrow">Personal Reading Companion</p>
+        <h1 class="hero-title">Make every day richer with a good book</h1>
         <p class="lead">"A room without books is like a body without a soul." — Cicero</p>
 
         <form id="newsletterForm" class="inline-form" aria-label="Subscribe to newsletter" novalidate>
-          <label class="visually-hidden" for="newsletterEmail">Email</label>
-          <input id="newsletterEmail" type="email" placeholder="Enter your email for updates" required>
+          <label class="visually-hidden" for="newsletterEmail">Email address</label>
+          <input id="newsletterEmail" type="email" placeholder="Enter your email for weekly picks" required>
           <button id="subscribeBtn" class="btn btn-primary" type="submit">Subscribe</button>
         </form>
-        <p id="subMsg" class="muted small" aria-live="polite"></p>
+        <p id="subMsg" class="muted small form-status" aria-live="polite"></p>
       </div>
 
       <div class="hero-right">
-        <div class="hero-visual">
-          <img src="Images/logo.jpg" alt="Readify Logo">
-          <div class="hero-stat card-sm">
-            <strong id="authorName">Featured Author</strong>
-            <span id="authorBook" class="muted">Loading...</span>
+        <a id="featuredBookLink" class="featured-book-card" href="explorer.html">
+          <div class="featured-cover-wrap">
+            <img id="featuredCover" src="Images/logo.jpg" alt="Featured book cover">
           </div>
-        </div>
+          <div class="featured-book-body">
+            <p class="eyebrow">Featured Today</p>
+            <h2 id="authorBook">Loading…</h2>
+            <p id="authorName" class="featured-author">Featured Author</p>
+            <span class="featured-book-link">
+              View book details
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
       </div>
     </section>
 
-    <section class="cards-grid">
-      <a class="card card-cta" href="explorer.html">
-        <h2>📖 Explore Books</h2>
-        <p>Search titles, filter by genre and read summaries.</p>
+    <section class="snapshot-strip" aria-label="Your reading snapshot">
+      <a class="snapshot-item" href="recommender.html">
+        <div>
+          <span class="snapshot-label">Saved to Read</span>
+          <strong id="statSaved" class="snapshot-value">0</strong>
+        </div>
+        <span class="snapshot-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        </span>
       </a>
 
-      <a class="card card-cta" href="tracker.html">
-        <h2>📊 Track Progress</h2>
-        <p>Calculate completion, save progress and plan reading.</p>
+      <a class="snapshot-item" href="tracker.html">
+        <div>
+          <span class="snapshot-label">In Progress</span>
+          <strong id="statProgress" class="snapshot-value">0</strong>
+        </div>
+        <span class="snapshot-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </span>
       </a>
 
-      <a class="card card-cta" href="recommender.html">
-        <h2>✨ Get Recommendations</h2>
-        <p>Random picks based on your preferences.</p>
+      <a class="snapshot-item" href="flow.html">
+        <div>
+          <span class="snapshot-label">Completed Books</span>
+          <strong id="statCompleted" class="snapshot-value">0</strong>
+        </div>
+        <span class="snapshot-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+        </span>
+      </a>
+    </section>
+
+    <section class="cards-grid" aria-label="Readify tools">
+      <a class="card-cta" href="explorer.html">
+        <span class="card-cta-icon" aria-hidden="true">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <h2>Book Explorer</h2>
+        <p>Search titles, filter with genre chips, read reviews, and add your own ratings.</p>
+      </a>
+
+      <a class="card-cta" href="tracker.html">
+        <span class="card-cta-icon" aria-hidden="true">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </span>
+        <h2>Progress Tracker</h2>
+        <p>Estimate finish dates, update pages read inline, and move finished books to completed.</p>
+      </a>
+
+      <a class="card-cta" href="recommender.html">
+        <span class="card-cta-icon" aria-hidden="true">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        </span>
+        <h2>Recommender</h2>
+        <p>Discover curated picks by genre and length, then save them straight to your shelf.</p>
+      </a>
+
+      <a class="card-cta" href="flow.html">
+        <span class="card-cta-icon" aria-hidden="true">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </span>
+        <h2>Reading Flow</h2>
+        <p>Layer mixable ambient soundscapes, run a reading focus timer, and log finished books.</p>
       </a>
     </section>
   </main>
@@ -81,11 +158,15 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>© Readify • Built for COMP40053</div>
-      <nav aria-label="Footer">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="explorer.html">Explorer</a>
+        <a href="flow.html">Reading Flow</a>
         <a href="feedback.html">Feedback</a>
       </nav>
     </div>
   </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="data.js"></script>
   <script src="script.js"></script>

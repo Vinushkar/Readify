@@ -6,6 +6,6 @@
   "icons": [
     { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
-  "background_color": "#faf7f2",
-  "theme_color": "#6b4c3a"
+  "background_color": "#f8f5ef",
+  "theme_color": "#6b442e"
 }

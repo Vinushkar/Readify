@@ -1,4 +1,4 @@
-const CACHE = 'readify-v4';
+const CACHE = 'readify-v5';
 const ASSETS = [
   './',
   './index.html',

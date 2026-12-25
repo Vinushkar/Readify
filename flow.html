@@ -1,24 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#6b4c3a">
+  <meta name="description" content="Mix ambient reading soundscapes, run a focused reading timer, play your own music, and log completed books.">
+  <meta name="theme-color" content="#6b442e">
   <title>Readify — Reading Flow</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
+  <script>(function(){try{var t=localStorage.getItem('readify_theme');if(t==='light'||t==='sepia'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page page-flow">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">Readify</a>
-      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
-        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
-      </button>
+      <a class="brand" href="index.html" aria-label="Readify home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </span>
+        <span>Readify</span>
+      </a>
+
       <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
@@ -29,45 +34,154 @@
           <li><a href="feedback.html">Feedback</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Reading theme">
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-label="Paper light theme" title="Paper light theme" aria-pressed="true">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="sepia" aria-label="Warm sepia theme" title="Warm sepia theme" aria-pressed="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-label="Night dark theme" title="Night dark theme" aria-pressed="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+
+        <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+          <svg class="icon" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="card">
-      <h1>🎧 Reading Flow</h1>
-      <p class="muted">Create the perfect reading atmosphere with ambient sounds.</p>
+    <div class="page-intro">
+      <h1>Reading Flow Studio</h1>
+      <p class="muted">Layer ambient sounds to build your ideal atmosphere, time a reading session, and log finished books.</p>
+    </div>
 
-      <div class="flow-controls">
-        <div class="sound-selector">
-          <label for="soundSelect" class="label">Choose Ambience</label>
-          <select id="soundSelect" class="sound-select">
-            <option value="rain">🌧️ Rain</option>
-            <option value="forest">🌲 Forest</option>
-            <option value="fireplace">🔥 Fireplace</option>
-            <option value="ocean">🌊 Ocean Waves</option>
-            <option value="cafe">☕ Café</option>
-          </select>
+    <div class="flow-grid">
+      <section class="card" aria-label="Ambient sound mixer">
+        <div class="sound-mixer-header">
+          <div>
+            <h2>Ambient Sound Mixer</h2>
+            <p class="muted small" style="margin:0;">Toggle one or more tiles to blend soundscapes together.</p>
+          </div>
+          <div class="btn-group">
+            <label class="master-volume">
+              <span>Master</span>
+              <input id="masterVolume" type="range" min="0" max="100" value="80" class="volume-slider" style="width:90px;" aria-label="Master volume">
+            </label>
+            <button id="stopAllSounds" type="button" class="btn btn-ghost btn-sm">Stop All</button>
+          </div>
         </div>
-        <button id="toggleSound" type="button" class="btn btn-primary btn-large">🔊 Play Cozy Sounds</button>
-        <p class="muted small">Generated ambient sounds to enhance your reading experience.</p>
-      </div>
 
-      <div class="audio-files-section">
-        <h3>🎵 Or Use Your Own Music</h3>
-        <p class="muted small">Upload your own audio files to play while reading.</p>
-        <label class="visually-hidden" for="audioUpload">Upload audio file</label>
-        <input type="file" id="audioUpload" accept="audio/*" class="file-input">
-        <audio id="customAudio" controls class="custom-audio hidden"></audio>
-      </div>
+        <div id="soundTiles" class="sound-tiles">
+          <div class="sound-tile" data-sound="rain">
+            <button type="button" class="sound-tile-toggle" aria-pressed="false">
+              <span class="sound-tile-title">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+                Rain
+              </span>
+              <span class="sound-tile-status" aria-hidden="true"></span>
+            </button>
+            <input type="range" class="volume-slider tile-volume" min="0" max="100" value="65" aria-label="Rain volume">
+          </div>
 
-      <h3>📚 Mark Book as Completed</h3>
+          <div class="sound-tile" data-sound="forest">
+            <button type="button" class="sound-tile-toggle" aria-pressed="false">
+              <span class="sound-tile-title">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg>
+                Forest
+              </span>
+              <span class="sound-tile-status" aria-hidden="true"></span>
+            </button>
+            <input type="range" class="volume-slider tile-volume" min="0" max="100" value="60" aria-label="Forest volume">
+          </div>
+
+          <div class="sound-tile" data-sound="fireplace">
+            <button type="button" class="sound-tile-toggle" aria-pressed="false">
+              <span class="sound-tile-title">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                Fireplace
+              </span>
+              <span class="sound-tile-status" aria-hidden="true"></span>
+            </button>
+            <input type="range" class="volume-slider tile-volume" min="0" max="100" value="70" aria-label="Fireplace volume">
+          </div>
+
+          <div class="sound-tile" data-sound="ocean">
+            <button type="button" class="sound-tile-toggle" aria-pressed="false">
+              <span class="sound-tile-title">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+                Ocean Waves
+              </span>
+              <span class="sound-tile-status" aria-hidden="true"></span>
+            </button>
+            <input type="range" class="volume-slider tile-volume" min="0" max="100" value="55" aria-label="Ocean waves volume">
+          </div>
+
+          <div class="sound-tile" data-sound="cafe">
+            <button type="button" class="sound-tile-toggle" aria-pressed="false">
+              <span class="sound-tile-title">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
+                Café Hum
+              </span>
+              <span class="sound-tile-status" aria-hidden="true"></span>
+            </button>
+            <input type="range" class="volume-slider tile-volume" min="0" max="100" value="50" aria-label="Cafe hum volume">
+          </div>
+        </div>
+
+        <div class="audio-upload-box">
+          <h3>Play Your Own Audio</h3>
+          <p class="muted small" style="margin:0;">Load a local track from your device to accompany your reading.</p>
+          <label class="visually-hidden" for="audioUpload">Upload audio file</label>
+          <input type="file" id="audioUpload" accept="audio/*" class="file-input">
+          <audio id="customAudio" controls class="custom-audio hidden"></audio>
+        </div>
+      </section>
+
+      <section class="card timer-card" aria-label="Reading focus timer">
+        <div>
+          <h2>Reading Focus Timer</h2>
+          <p class="muted small" style="margin:0;">Stay immersed for a set session.</p>
+        </div>
+
+        <div class="timer-presets" role="group" aria-label="Session length">
+          <button type="button" class="chip timer-preset" data-minutes="15">15 min</button>
+          <button type="button" class="chip timer-preset active" data-minutes="25">25 min</button>
+          <button type="button" class="chip timer-preset" data-minutes="45">45 min</button>
+          <button type="button" class="chip timer-preset" data-minutes="60">60 min</button>
+        </div>
+
+        <div id="timerDisplay" class="timer-display" aria-live="off">25:00</div>
+
+        <div class="timer-progress-wrap">
+          <div class="progress progress-sm">
+            <div id="timerBar" class="progress-bar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button id="timerToggle" type="button" class="btn btn-primary">Start Session</button>
+          <button id="timerReset" type="button" class="btn btn-ghost">Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:22px;" aria-label="Completed books">
+      <h2>Completed Books</h2>
+      <p class="muted small">Celebrate what you have finished and keep a personal log.</p>
+
       <form id="completeForm" class="form-inline" novalidate>
         <label class="visually-hidden" for="completeTitle">Completed book title</label>
-        <input id="completeTitle" type="text" placeholder="Enter book title...">
-        <button id="markComplete" type="submit" class="btn btn-primary">✓ Mark Complete</button>
+        <input id="completeTitle" type="text" list="completedCatalogList" placeholder="Enter or pick a completed book title...">
+        <datalist id="completedCatalogList"></datalist>
+        <button id="markComplete" type="submit" class="btn btn-primary">Mark Complete</button>
       </form>
 
-      <h3>🏆 Completed Books</h3>
       <ul id="completedList" class="saved-list"></ul>
     </section>
   </main>
@@ -75,12 +189,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>© Readify • Built for COMP40053</div>
-      <nav aria-label="Footer">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="explorer.html">Explorer</a>
+        <a href="flow.html">Reading Flow</a>
         <a href="feedback.html">Feedback</a>
       </nav>
     </div>
   </footer>
 
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

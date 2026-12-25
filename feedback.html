@@ -1,24 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#6b4c3a">
-  <title>Readify — Feedback</title>
+  <meta name="description" content="Share feedback about Readify and browse frequently asked questions about local storage, themes, and deployment.">
+  <meta name="theme-color" content="#6b442e">
+  <title>Readify — Feedback &amp; FAQ</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
+  <script>(function(){try{var t=localStorage.getItem('readify_theme');if(t==='light'||t==='sepia'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page page-feedback">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">Readify</a>
-      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
-        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
-      </button>
+      <a class="brand" href="index.html" aria-label="Readify home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </span>
+        <span>Readify</span>
+      </a>
+
       <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
@@ -29,46 +34,88 @@
           <li><a href="feedback.html" aria-current="page">Feedback</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Reading theme">
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-label="Paper light theme" title="Paper light theme" aria-pressed="true">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="sepia" aria-label="Warm sepia theme" title="Warm sepia theme" aria-pressed="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-label="Night dark theme" title="Night dark theme" aria-pressed="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+
+        <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
+          <svg class="icon" viewBox="0 0 20 14" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18"/><path d="M1 7h18"/><path d="M1 13h18"/></g></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
+    <div class="page-intro">
+      <h1>Feedback &amp; FAQ</h1>
+      <p class="muted">We'd love to hear your thoughts, book requests, and suggestions for Readify.</p>
+    </div>
+
     <section class="card">
-      <h1>💬 Feedback</h1>
-      <p class="muted">We'd love to hear from you! Share your thoughts and suggestions.</p>
+      <h2>Send Feedback</h2>
 
       <form id="feedbackForm" class="form-grid" novalidate>
         <div class="form-group">
           <label for="fbName">Your Name</label>
-          <input id="fbName" required placeholder="John Doe">
+          <input id="fbName" required placeholder="Jane Reader">
         </div>
 
         <div class="form-group">
           <label for="fbEmail">Email Address</label>
-          <input id="fbEmail" type="email" required placeholder="john@example.com">
+          <input id="fbEmail" type="email" required placeholder="jane@example.com">
         </div>
 
-        <div class="form-group" style="grid-column:1/-1">
+        <div class="form-group form-span-full">
           <label for="fbMessage">Your Message</label>
-          <textarea id="fbMessage" rows="5" required placeholder="Tell us what you think..."></textarea>
+          <textarea id="fbMessage" rows="5" required placeholder="Tell us what you think or suggest a book to add..."></textarea>
         </div>
 
-        <div class="form-actions" style="grid-column:1/-1">
-          <button type="submit" class="btn btn-primary">📤 Send Feedback</button>
+        <div class="form-actions form-span-full">
+          <button type="submit" class="btn btn-primary">Send Feedback</button>
         </div>
       </form>
 
-      <div id="fbMsg" class="muted small" aria-live="polite"></div>
+      <div id="fbMsg" class="muted small form-status" aria-live="polite"></div>
 
       <section class="faq">
-        <h3>❓ Frequently Asked Questions</h3>
-        <div class="accordion card">
-          <button type="button" class="acc" aria-expanded="false">How do I save a book to my reading list?</button>
-          <div class="panel">Use the Recommender page to get book suggestions, then click "Save to reading list". Your data is stored locally in your browser.</div>
-          <button type="button" class="acc" aria-expanded="false">Can I deploy this app online?</button>
-          <div class="panel">Yes! You can easily deploy Readify to GitHub Pages or any static hosting service. Check the README for detailed instructions.</div>
-          <button type="button" class="acc" aria-expanded="false">Is my data secure?</button>
-          <div class="panel">All your reading data is stored locally in your browser using localStorage. Nothing is sent to external servers.</div>
+        <div class="section-heading">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="accordion">
+          <button type="button" class="acc" aria-expanded="false">
+            <span>How do I save a book or track my progress?</span>
+            <svg class="icon acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="panel">Open any book in the Book Explorer or Recommender to save it directly to your Reading List or jump straight to the Progress Tracker with its page count pre-filled.</div>
+
+          <button type="button" class="acc" aria-expanded="false">
+            <span>Can I layer multiple ambient sounds in Reading Flow?</span>
+            <svg class="icon acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="panel">Yes! In Reading Flow, click any combination of sound tiles (such as Rain and Fireplace) and adjust each tile's volume slider independently alongside the Reading Focus Timer.</div>
+
+          <button type="button" class="acc" aria-expanded="false">
+            <span>How do I switch between Paper, Sepia, and Night themes?</span>
+            <svg class="icon acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="panel">Use the three-button theme switcher in the top navigation bar. Your preference is saved locally and applied across every page automatically.</div>
+
+          <button type="button" class="acc" aria-expanded="false">
+            <span>Is my reading data private and offline-capable?</span>
+            <svg class="icon acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="panel">All reading lists, progress logs, reviews, and feedback are stored locally in your browser's localStorage — nothing is sent to external servers, and Readify caches core assets for offline access.</div>
         </div>
       </section>
     </section>
@@ -77,11 +124,15 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>© Readify • Built for COMP40053</div>
-      <nav aria-label="Footer">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="explorer.html">Explorer</a>
+        <a href="flow.html">Reading Flow</a>
         <a href="feedback.html">Feedback</a>
       </nav>
     </div>
   </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="script.js"></script>
 </body>
